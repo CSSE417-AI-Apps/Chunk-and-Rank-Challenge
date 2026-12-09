@@ -1,0 +1,25 @@
+# Who must approve a PR (the ruleset on main requires a code owner's review).
+# Later lines win. Team slugs come from the org's team names: check them at
+# https://github.com/orgs/CSSE417-AI-Apps/teams, and update a line if a team renames itself.
+# After the gold deadline, change the /GoldStandard/ lines to the instructors' team to freeze them.
+
+# Instructors (W2627 Team 01 Jarvis) own everything by default
+*                          @CSSE417-AI-Apps/w2627-team-01-jarvis
+
+# Each team owns its own two folders
+/GoldStandard/Team02/      @CSSE417-AI-Apps/w2627-team-02
+/RunSubmission/Team02/     @CSSE417-AI-Apps/w2627-team-02
+/GoldStandard/Team03/      @CSSE417-AI-Apps/w2627-team-03-sponge
+/RunSubmission/Team03/     @CSSE417-AI-Apps/w2627-team-03-sponge
+/GoldStandard/Team04/      @CSSE417-AI-Apps/w2627-team-04
+/RunSubmission/Team04/     @CSSE417-AI-Apps/w2627-team-04
+/GoldStandard/Team05/      @CSSE417-AI-Apps/w2627-team-05-yad
+/RunSubmission/Team05/     @CSSE417-AI-Apps/w2627-team-05-yad
+/GoldStandard/Team06/      @CSSE417-AI-Apps/w2627-team-06
+/RunSubmission/Team06/     @CSSE417-AI-Apps/w2627-team-06
+/GoldStandard/Team07/      @CSSE417-AI-Apps/w2627-team-07
+/RunSubmission/Team07/     @CSSE417-AI-Apps/w2627-team-07
+/GoldStandard/Team08/      @CSSE417-AI-Apps/w2627-team-08-anton
+/RunSubmission/Team08/     @CSSE417-AI-Apps/w2627-team-08-anton
+/GoldStandard/Team09/      @CSSE417-AI-Apps/w2627-team-09
+/RunSubmission/Team09/     @CSSE417-AI-Apps/w2627-team-09

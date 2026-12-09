@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chunk and Rank: Gold standard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <span class="brand">Chunk and Rank</span>
+    <nav>
+      <a href="index.html">Leaderboard</a>
+      <a href="gold.html" aria-current="page">Gold standard</a>
+      <a href="corpus.html">Corpus</a>
+      <a id="doc-link" target="_blank" rel="noopener noreferrer">Instructions</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Gold standard</h1>
+    <p class="hint">Every team's picks, pooled: #1 = 5 points … #5 = 1, summed over the teams. This view counts every
+      team. When your own run is scored, your own picks are left out.</p>
+    <div id="error" class="error" hidden></div>
+    <h2>Who has submitted</h2>
+    <div class="table-wrap"><table id="grid" class="grid"></table></div>
+    <div id="queries"></div>
+  </main>
+  <script src="common.js"></script>
+  <script src="gold.js"></script>
+</body>
+</html>

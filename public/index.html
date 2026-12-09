@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chunk and Rank: Leaderboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <span class="brand">Chunk and Rank</span>
+    <nav>
+      <a href="index.html" aria-current="page">Leaderboard</a>
+      <a href="gold.html">Gold standard</a>
+      <a href="corpus.html">Corpus</a>
+      <a id="doc-link" target="_blank" rel="noopener noreferrer">Instructions</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Leaderboard</h1>
+    <div class="toolbar">
+      <button id="update" type="button">Update</button>
+      <span id="status" class="status">Loading…</span>
+    </div>
+    <div id="error" class="error" hidden></div>
+    <p id="pull" class="pull" hidden></p>
+    <div class="table-wrap">
+      <table id="board" class="board"></table>
+    </div>
+    <p class="hint">Click a team to see its ranked episodes and what it missed.</p>
+    <details id="problems" class="problems" hidden>
+      <summary></summary>
+      <div id="problem-list"></div>
+    </details>
+    <section class="about">
+      <h2>How scoring works</h2>
+      <p>Each team's humans pick their 5 best episodes per question. A #1 pick earns 5 points, #2 earns 4, … #5 earns 1,
+        summed over the teams. Your run (your system's top 10) is scored with <strong>NDCG@10</strong> against the
+        <em>other</em> teams' picks: your own picks never count for you. A question counts once 2 teams have judged
+        it. Missing or invalid run files score 0. Team 01 is the instructors' baseline, unranked.</p>
+    </section>
+  </main>
+  <script src="common.js"></script>
+  <script src="leaderboard.js"></script>
+</body>
+</html>

@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Chunk and Rank Challenge
+.DS_Store
+Thumbs.db
+desktop.ini
+CLAUDE.local.md
+.claude/settings.local.json
+corpus/feed.xml.part

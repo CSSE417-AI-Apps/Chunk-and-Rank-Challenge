@@ -1,0 +1,27 @@
+[
+  {
+    "id": "query1",
+    "label": "AI and the environment",
+    "text": "How big of a concern is AI usage to the environment? Based on my fairly heavy use of Claude to code, is that as bad as driving a car, say, 15 miles every day? I don't really know the impact of my usage. Can you help me find a podcast that will explain to me why I might change my behavior due to water or power usage?"
+  },
+  {
+    "id": "query2",
+    "label": "The cost of the AI boom",
+    "text": "How much money does it cost to train and run today's AI models, and how fast is that spending escalating? Who is paying for all the chips and data centers, and is it a bubble that could pop? Find me a podcast to explain it to me."
+  },
+  {
+    "id": "query3",
+    "label": "Will AI take my job?",
+    "text": "I'm a computer science student. Will AI tools that write code take away software engineering jobs, or is that just hype? Find me a podcast that explains what AI automation really does to workers and what it could mean for my career."
+  },
+  {
+    "id": "query4",
+    "label": "AI and my learning",
+    "text": "Is it ethical to use Claude or ChatGPT to do my homework, write my code, or review my teammates' pull requests for me? Does relying on AI like that hurt my learning? Find me a podcast that will help me think it through."
+  },
+  {
+    "id": "query5",
+    "label": "Do LLMs understand?",
+    "text": "Do large language models like ChatGPT actually understand what they're saying, or are they just predicting the next word? Why do they confidently make things up, and how much should I trust what they tell me?"
+  }
+]

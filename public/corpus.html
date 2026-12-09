@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chunk and Rank: Corpus</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <span class="brand">Chunk and Rank</span>
+    <nav>
+      <a href="index.html">Leaderboard</a>
+      <a href="gold.html">Gold standard</a>
+      <a href="corpus.html" aria-current="page">Corpus</a>
+      <a id="doc-link" target="_blank" rel="noopener noreferrer">Instructions</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Corpus</h1>
+    <p id="meta" class="dim"></p>
+    <div id="error" class="error" hidden></div>
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="Search titles and descriptions…" autocomplete="off">
+      <span id="count" class="status"></span>
+    </div>
+    <div class="table-wrap"><table id="episodes" class="episodes corpus"></table></div>
+    <h2>Left out: duplicates</h2>
+    <p class="hint">Re-releases and short previews of episodes that are already in the corpus. Use the kept episode's guid.</p>
+    <div class="table-wrap"><table id="excluded" class="episodes"></table></div>
+  </main>
+  <script src="common.js"></script>
+  <script src="corpus.js"></script>
+</body>
+</html>

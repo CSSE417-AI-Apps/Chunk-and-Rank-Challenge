@@ -1,0 +1,74 @@
+[
+  {
+    "guid": "Buzzsprout-16100559",
+    "title": "Patreon Preview: Maybe We Should Destroy AI w/ Ali Alkhatib",
+    "date": "2024-11-13",
+    "duplicate_of": "Buzzsprout-16318847",
+    "duplicate_of_title": "Maybe We Should Destroy AI w/ Ali Alkhatib",
+    "duplicate_of_date": "2024-12-26",
+    "reason": "A 4-minute preview of the full episode: 81% of its transcript is in the full one."
+  },
+  {
+    "guid": "Buzzsprout-16127051",
+    "title": "Patreon Preview: How Cloud Giants Cement Their Power w/ Cecilia Rikap",
+    "date": "2024-11-19",
+    "duplicate_of": "Buzzsprout-16318882",
+    "duplicate_of_title": "How Cloud Giants Cement Their Power w/ Cecilia Rikap",
+    "duplicate_of_date": "2025-01-02",
+    "reason": "A 6-minute preview of the full episode: 83% of its transcript is in the full one."
+  },
+  {
+    "guid": "aaf976c2-e5e5-11f0-9ee0-3f5072538c50",
+    "title": "How Spotify Remade the Music Industry w/ Liz Pelly [Replay]",
+    "date": "2026-01-01",
+    "duplicate_of": "Buzzsprout-16544505",
+    "duplicate_of_title": "How Spotify Remade the Music Industry w/ Liz Pelly",
+    "duplicate_of_date": "2025-02-06",
+    "reason": "Re-release of an earlier episode: 90% of its transcript is the same."
+  },
+  {
+    "guid": "c6e5e5ca-e5f2-11f0-8390-fbf97432cc7f",
+    "title": "We All Suffer from OpenAI’s Pursuit of Scale w/ Karen Hao [Replay]",
+    "date": "2026-01-08",
+    "duplicate_of": "Buzzsprout-17310066",
+    "duplicate_of_title": "We All Suffer from OpenAI’s Pursuit of Scale w/ Karen Hao",
+    "duplicate_of_date": "2025-06-12",
+    "reason": "Re-release of an earlier episode: 92% of its transcript is the same."
+  },
+  {
+    "guid": "Buzzsprout-19740170",
+    "title": "Data Vampires Redux: Going Hyperscale (Episode 1)",
+    "date": "2026-09-03",
+    "duplicate_of": "Buzzsprout-15879101",
+    "duplicate_of_title": "Data Vampires: Going Hyperscale (Episode 1)",
+    "duplicate_of_date": "2024-10-07",
+    "reason": "Re-release of an earlier episode: 92% of its transcript is the same."
+  },
+  {
+    "guid": "Buzzsprout-19776513",
+    "title": "Data Vampires Redux: Opposing Data Centers (Episode 2)",
+    "date": "2026-09-10",
+    "duplicate_of": "Buzzsprout-15911908",
+    "duplicate_of_title": "Data Vampires: Opposing Data Centers (Episode 2)",
+    "duplicate_of_date": "2024-10-14",
+    "reason": "Re-release of an earlier episode: 94% of its transcript is the same."
+  },
+  {
+    "guid": "Buzzsprout-19807657",
+    "title": "Data Vampires Redux: Sacrificing for AI (Episode 3)",
+    "date": "2026-09-17",
+    "duplicate_of": "Buzzsprout-15948857",
+    "duplicate_of_title": "Data Vampires: Sacrificing for AI (Episode 3)",
+    "duplicate_of_date": "2024-10-21",
+    "reason": "Re-release of an earlier episode: 90% of its transcript is the same."
+  },
+  {
+    "guid": "Buzzsprout-19837040",
+    "title": "Data Vampires Redux: Fighting for Control (Episode 4)",
+    "date": "2026-09-24",
+    "duplicate_of": "Buzzsprout-15992698",
+    "duplicate_of_title": "Data Vampires: Fighting for Control (Episode 4)",
+    "duplicate_of_date": "2024-10-28",
+    "reason": "Re-release of an earlier episode: 96% of its transcript is the same."
+  }
+]
