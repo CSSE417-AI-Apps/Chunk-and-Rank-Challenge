@@ -79,7 +79,12 @@ def print_summary(board):
     public = [q for q in board["queries"] if not q["surprise"]]
     opened = sum(1 for q in public if q["open"])
     judges = ", ".join(f"{short(q)} {len(q['judges'])}" for q in board["queries"])
-    print(f"Questions open: {opened} of {len(public)} (judges: {judges}; "
+    surprise = [q for q in board["queries"] if q["surprise"]]
+    if surprise:
+        opened = f"{opened} of {len(public)} public, {sum(1 for q in surprise if q['open'])} of {len(surprise)} surprise"
+    else:
+        opened = f"{opened} of {len(public)}"
+    print(f"Questions open: {opened} (judges: {judges}; "
           f"a question opens at {board['settings']['min_judges']}).\n")
 
 

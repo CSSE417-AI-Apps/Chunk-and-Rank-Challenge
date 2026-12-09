@@ -52,11 +52,15 @@ function renderStatus(data, pull) {
   const time = new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
   const publicQueries = data.queries.filter((q) => !q.surprise);
   const opened = publicQueries.filter((q) => q.open).length;
+  const surpriseQueries = data.queries.filter((q) => q.surprise);
   const parts = [
     `Updated ${time}`,
     `${data.counts.runs} runs`,
     `${data.counts.gold} gold standards`,
     `${opened} of ${publicQueries.length} questions open`,
+    ...(surpriseQueries.length
+      ? [`${surpriseQueries.filter((q) => q.open).length} of ${surpriseQueries.length} surprise questions open`]
+      : []),
     `${data.corpus.episodes} episodes`,
   ];
   const pullLine = document.getElementById("pull");

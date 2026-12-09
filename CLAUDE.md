@@ -93,7 +93,7 @@ Code must not assume there are exactly 5 queries, or these ids. Read `queries.js
 
 ### Surprise questions
 
-Two more questions are held back and added only **after the final run deadline**, to show how well each system works beyond the 5 public questions it was tuned on. Until then their text stays private with Dr. Fisher. **Never commit it early**: not in a branch, a test, a comment or a commit message (this repo is public).
+Two more questions are held back and added only **after the final run deadline**, to show how well each system works beyond the 5 public questions it was tuned on. Until then their text stays private with Dr. Fisher, drafted Dec 9, 2026 in the private `notes` repo (`ChunkAndRankChallenge/W2627_surprise_questions.md`, with the release checklist). **Never commit it early**: not in a branch, a test, a comment or a commit message (this repo is public).
 
 - **Release** = append them to `queries.json` as `query6` and `query7` with `"surprise": true`. The public questions have no `surprise` key (read it as `false`). Nothing else changes: file names, validation and scoring all follow `queries.json`.
 - **Teams** run their final system, unchanged (the commit their `about.json` links to), submit `run_query6.json` and `run_query7.json`, and then judge the two questions as usual (`gs_query6.json`, `gs_query7.json`). Leave-one-out means judging after seeing your own run gives no advantage.
@@ -417,7 +417,7 @@ Plain HTML, CSS and JavaScript (no framework, no build step): `index.html`, `gol
   - Per-query cells form a heat map, with the number always shown (never color alone). Cell status is visible: "missing", "invalid" (red outline; hover for the error), "—" for not scored.
   - The Team 01 row has a "Baseline: Lab 1 Phase 0" badge and no rank.
   - Click a row to expand that team's details from `/api/team/<team>`: per query, its ranked 10 with points (and 0-point rows dimmed), the metrics, and the "missed" list. Links open the episode's mp3. `index.html#Team05` opens Team 05's details on load (shareable).
-  - The **Update** button sits at the top, with a status line: `Updated 2:14 PM · 7 runs · 9 gold standards · 5 of 5 queries open · git: Already up to date.`
+  - The **Update** button sits at the top, with a status line: `Updated 2:14 PM · 7 runs · 9 gold standards · 5 of 5 questions open · 366 episodes · git: Already up to date.` Once the surprise questions are released, it adds `2 of 2 surprise questions open`.
   - **Rank movement:** the client keeps the last ranks in `localStorage` and shows ▲2 / ▼1 / NEW after each Update. Rows that moved flash briefly.
   - A collapsible **Problems** panel lists every error and warning, grouped by team.
   - A short "How scoring works" note, linking to the student doc.
@@ -579,7 +579,7 @@ Decided with Dr. Fisher on Dec 9, 2026:
 
 ## Open decisions (ask Dr. Fisher)
 
-- **The two surprise questions' text.** Dr. Fisher writes them before the run deadline and keeps them out of this repo until release.
+- None right now. (The surprise questions were drafted Dec 9, 2026, in the private `notes` repo. Dr. Fisher can still revise them before release.)
 
 ## Git rules
 
