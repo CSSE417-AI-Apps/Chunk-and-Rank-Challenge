@@ -42,8 +42,10 @@ function renderExcluded(excluded) {
   table.append(el("thead", {}, el("tr", {}, el("th", {}, "Left out"), el("th", {}, "Use instead"), el("th", {}, "guid"))));
   table.append(el("tbody", {}, excluded.map((x) => el("tr", {},
     el("td", {}, `${x.title} (${x.date})`),
-    el("td", {}, `${x.duplicate_of_title} (${x.duplicate_of_date})`),
-    el("td", { class: "guid" }, el("code", {}, x.duplicate_of), " ", copyButton(x.duplicate_of))))));
+    ...(x.duplicate_of
+      ? [el("td", {}, `${x.duplicate_of_title} (${x.duplicate_of_date})`),
+         el("td", { class: "guid" }, el("code", {}, x.duplicate_of), " ", copyButton(x.duplicate_of))]
+      : [el("td", {}, `Nothing: ${x.reason}`), el("td", {}, "—")])))));
 }
 
 function copyButton(text) {

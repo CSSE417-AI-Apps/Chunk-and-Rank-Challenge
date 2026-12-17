@@ -4004,17 +4004,6 @@
     "vtt_url": "https://www.buzzsprout.com/1004689/20174553/transcript.vtt"
   },
   {
-    "guid": "Buzzsprout-20205614",
-    "filename": "f945aba94e3c95a9",
-    "title": "Special Preview: The AI Boom and Backlash to Hyperscale Data Centers",
-    "date": "2026-12-01",
-    "description": "Get an exclusive preview of the introduction of Paris’ new book Hyperscale: The Ambition and Excess of Big Tech’s Data Empires. Data centers are motivating communities around the world to get politically engaged, and that was seen very clearly in the recent US midterms. Grab a copy for yourself or as a gift for someone over the holidays. Purchase links and more info at hyperscalebook.com.\nThe podcast is made in partnership with The Nation. Production is by Kyla Hewson. Support the show on Patreon.\nAudio excerpted courtesy of Penguin Random House Audio from HYPERSCALE by Paris Marx, read by Paris Marx. © 2026 1871 Media Inc., ℗ 2026 Penguin Random House, LLC. All rights reserved.\nSupport the show",
-    "audio_url": "https://pscrb.fm/rss/p/www.buzzsprout.com/1004689/episodes/20205614-special-preview-the-ai-boom-and-backlash-to-hyperscale-data-centers.mp3",
-    "audio_type": "audio/mpeg",
-    "duration_seconds": 1198,
-    "vtt_url": "https://www.buzzsprout.com/1004689/20205614/transcript.vtt"
-  },
-  {
     "guid": "Buzzsprout-20205234",
     "filename": "e1625f4c45b315a0",
     "title": "Elon Musk’s Autopilot Put Profit Before Safety w/ Ed Niedermeyer",
@@ -4024,5 +4013,27 @@
     "audio_type": "audio/mpeg",
     "duration_seconds": 4329,
     "vtt_url": "https://www.buzzsprout.com/1004689/20205234/transcript.vtt"
+  },
+  {
+    "guid": "Buzzsprout-20244999",
+    "filename": "14dbbcd72fa1105b",
+    "title": "Why the Internet Feels Like It’s Falling Apart w/ Tim Maughan",
+    "date": "2026-12-10",
+    "description": "Microsoft is going down, governments are getting hacked, flights across the United States are being grounded. What’s going on? Tim Maughan joins Paris Marx to discuss how these crashes are not the work of some rogue AI, but the result of decades of centralizing digital services and a more recent loss of institutional knowledge through mass layoffs that creates weak infrastructure at a time when hostile tools are easier to access than ever.\nTim Maughan is the author of Infinite Detail.\nThe podcast is made in partnership with The Nation. Production is by Kyla Hewson. Support the show on Patreon.\nAlso mentioned in this episode:\nSubmit your mailbag question at mailbag [at] techwontsave [dot] usOrder your copy of Paris' book at hyperscalebook.com.Find more of Tim’s writing on his website.Forbes has put together a list of notable internet outages this year.Here’s a list of some of the larger tech layoffs in 2026.Support the show",
+    "audio_url": "https://pscrb.fm/rss/p/www.buzzsprout.com/1004689/episodes/20244999-why-the-internet-feels-like-it-s-falling-apart-w-tim-maughan.mp3",
+    "audio_type": "audio/mpeg",
+    "duration_seconds": 4239,
+    "vtt_url": "https://www.buzzsprout.com/1004689/20244999/transcript.vtt"
+  },
+  {
+    "guid": "Buzzsprout-20275654",
+    "filename": "b0362354f21b1225",
+    "title": "It Feels Like Everyone Turned on Tech in 2026 w/ Gita Jackson",
+    "date": "2026-12-17",
+    "description": "It feels like everyone is playing GTA6, but what does its story design and production history say about our wider cultural moment? Gita Jackson joins Paris Marx to discuss some of the big stories of 2026, how the tech backlash is reshaping pop culture, and whether there’s really an analog renaissance happening.\nGita Jackson is a co-founder of Aftermath.\nThe podcast is made in partnership with The Nation. Production is by Kyla Hewson. Support the show on Patreon.\nAlso mentioned in this episode:\nSubmit your mailbag question at mailbag [at] techwontsave [dot] usGrab a copy of Paris’ book Hyperscale.Check out some of Gita’s latest writing.Become a paid Aftermath subscriber to read premium articles, including Luke Plunkett’s “There Is No Piracy Without Ownership”You should play South of Midnight, Big Walk, and Marathon.Gita recommends the book Ninth House by Leigh Bardugo.Paris recommends any Emily St. John Mandel books, like Station Eleven or Exit Party.Listen to the Ninajirachi album I Love My Computer.Support the show",
+    "audio_url": "https://pscrb.fm/rss/p/www.buzzsprout.com/1004689/episodes/20275654-it-feels-like-everyone-turned-on-tech-in-2026-w-gita-jackson.mp3",
+    "audio_type": "audio/mpeg",
+    "duration_seconds": 4384,
+    "vtt_url": "https://www.buzzsprout.com/1004689/20275654/transcript.vtt"
   }
 ]

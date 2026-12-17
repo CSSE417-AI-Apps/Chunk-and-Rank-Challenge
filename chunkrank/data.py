@@ -52,7 +52,8 @@ def load_corpus(root=config.ROOT):
 
 
 def load_excluded(root=config.ROOT):
-    """Return the duplicates left out of the corpus as {guid: entry} (empty if there's no file)."""
+    """Return the episodes left out of the corpus as {guid: entry} (empty if there's no file).
+    Most are duplicates (`duplicate_of` names the kept episode); a few have `duplicate_of: null`."""
     path = root / "corpus" / "excluded.json"
     return {entry["guid"]: entry for entry in read_json(path)} if path.exists() else {}
 

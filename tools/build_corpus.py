@@ -112,7 +112,7 @@ def check_excluded(excluded, feed_guids):
     """Warn about excluded.json entries that don't match the feed."""
     for entry in excluded:
         for key in ("guid", "duplicate_of"):
-            if entry[key] not in feed_guids:
+            if entry.get(key) and entry[key] not in feed_guids:
                 print(f"  WARNING: excluded.json {key} {entry[key]} ({entry['title']}) is not in the feed")
 
 

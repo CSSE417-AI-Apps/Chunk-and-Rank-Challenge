@@ -1,0 +1,5 @@
+{
+  "method": "Baseline: Lab 1 Phase 0 unchanged. all-MiniLM-L6-v2 on 1000-character chunks, each episode ranked by its best chunk.",
+  "code": "https://github.com/CSSE417-AI-Apps/W2627-Search-Podcast-Transcripts-TEAM-01-Jarvis/tree/main/phase_0_command_line_search",
+  "team_name": "Jarvis"
+}

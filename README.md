@@ -37,10 +37,9 @@ python score.py --team 05 --run PATH [PATH ...]   # score your experiment folder
 ```text
 queries.json                          the questions; use each "text" exactly as written
 corpus/episodes.json                  the episodes (same format as your Lab 1 episodes.json)
-corpus/excluded.json                  duplicates left out of the corpus
+corpus/excluded.json                  episodes left out of the corpus (mostly duplicates)
 GoldStandard/TeamNN/gs_query1.json    your humans' 5 best episodes, best first
 RunSubmission/TeamNN/run_query1.json  your system's 10 best episodes, best first
-RunSubmission/TeamNN/about.json       {"method": "...", "code": "https://github.com/...", "team_name": "..."}
 ```
 
 Gold and run files are JSON lists of episode **guids** (no comma after the last one):
