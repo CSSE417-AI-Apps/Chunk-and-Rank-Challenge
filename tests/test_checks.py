@@ -127,6 +127,16 @@ def test_excluded_duplicate_hint(repo):
     assert "is a duplicate left out of the corpus" in error and 'Use "A" (Episode A) instead' in error
 
 
+def test_excluded_non_duplicate_hint(repo):
+    repo.write_json("corpus/excluded.json", [{
+        "guid": "PROMO", "title": "Special Preview", "date": "2025-06-01",
+        "duplicate_of": None, "duplicate_of_title": None, "duplicate_of_date": None,
+        "reason": "A book promotion."}])
+    repo.write_json("GoldStandard/Team05/gs_query1.json", ["PROMO", "B", "C", "D", "E"])
+    error = only_error(repo.check())
+    assert '"PROMO" (Special Preview) is left out of the corpus: A book promotion.' in error
+
+
 def test_filename_hash_hint(repo):
     repo.write_json("GoldStandard/Team05/gs_query1.json", [episode("A")["filename"], "B", "C", "D", "E"])
     assert "filename hash, not its guid" in only_error(repo.check())
@@ -193,11 +203,11 @@ def test_about_must_be_an_object(repo):
     assert "expected a JSON object" in only_error(repo.check())
 
 
-def test_run_without_about_is_a_warning(repo):
+def test_run_without_about_is_fine(repo):
     repo.run("Team05", "query1", run_of())
     subs = repo.check()
     assert messages(subs) == []
-    assert any("no about.json" in w for w in messages(subs, "warning"))
+    assert messages(subs, "warning") == []
 
 
 def test_file_names_follow_queries_json(repo):

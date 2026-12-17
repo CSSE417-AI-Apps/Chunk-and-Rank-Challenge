@@ -64,7 +64,7 @@ def check_submissions(root, queries, corpus, excluded):
     return Submissions(gold=gold, runs=runs, problems=problems)
 
 
-def check_folder(path, label, kind, queries, index, want_about=True):
+def check_folder(path, label, kind, queries, index):
     """Check one folder in gold ("gold") or run ("run") format. A missing folder is an empty one."""
     folder = Folder()
     if not path.is_dir():
@@ -99,8 +99,6 @@ def check_folder(path, label, kind, queries, index, want_about=True):
                 folder.about, problems = check_about(data, item_label)
             folder.problems += problems
 
-    if kind == "run" and want_about and folder.has_files and not (path / "about.json").exists():
-        folder.problems.append(Problem("warning", label, "no about.json, so the leaderboard can't show your method."))
     return folder
 
 
@@ -251,6 +249,8 @@ class CorpusIndex:
         """Say that text isn't a corpus guid, with the most helpful hint that applies."""
         if text in self.excluded:
             entry = self.excluded[text]
+            if not entry.get("duplicate_of"):
+                return f'"{text}" ({entry["title"]}) is left out of the corpus: {entry["reason"]}'
             return (f'"{text}" ({entry["title"]}) is a duplicate left out of the corpus. '
                     f'Use "{entry["duplicate_of"]}" ({entry["duplicate_of_title"]}) instead.')
         message = f'"{text}" is not an episode in corpus/episodes.json.'

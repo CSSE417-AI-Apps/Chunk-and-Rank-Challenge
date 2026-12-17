@@ -8,7 +8,7 @@ The student instructions are [ChunkAndRankChallenge.md](https://github.com/CSSE4
 
 ## Read this first
 
-- **Status (Dec 9, 2026): built, not yet committed.** Every step of the [Build order](#build-order) is done, including a dry run with fake data for 8 teams (outside the repo). The corpus was built with the provisional 2026-12-03 cutoff: rebuild it at the real cutoff. Run `python -m pytest -q` after any change.
+- **Status (Dec 9, 2026): built, not yet committed.** Every step of the [Build order](#build-order) is done, including a dry run with fake data for 8 teams (outside the repo). **The corpus is frozen** at the 2026-12-17 cutoff (rebuilt Dec 17, 2026: 367 episodes). Never rebuild it. Since Dec 17, the required PR approvals on `main` are 0, so students merge their own PRs once the `validate` check passes. Run `python -m pytest -q` after any change.
 - **This repo is public, and every student clones it.** Never commit student names, rosters, grades, or secrets. Teams appear only as team numbers (and optional team names such as "Night Owls").
 - **Two kinds of people use this repo:**
   - **Instructors** (Dr. Fisher; the org team `W2627 Team 01 Jarvis`) build and run the scoring code. Work with them as a capable colleague. Skip the tutoring. Ask before design decisions (scoring, formats, rules), and just do the mechanics (boilerplate, config, renames). After a change, say in a few lines what changed and how to test it.
@@ -28,7 +28,7 @@ Students write their challenge code in a `chunk_and_rank_challenge/` folder of t
 
 ## The challenge in one minute
 
-- **Corpus:** every *Tech Won't Save Us* episode published up to the cutoff (one week before the gold-standard deadline), minus 8 duplicate copies (re-releases and previews): **366 episodes, about 336 hours** with a 2026-12-03 cutoff. Listed in `corpus/episodes.json`. Every episode but one has a VTT transcript in the RSS feed, so teams get the text in minutes with their Lab 1 Phase 0 pipeline.
+- **Corpus:** every *Tech Won't Save Us* episode published up to the cutoff (one week before the gold-standard deadline), minus 9 left-out episodes (8 duplicate copies, re-releases and previews, plus 1 book promotion): **367 episodes, about 339 hours** with the final 2026-12-17 cutoff. Listed in `corpus/episodes.json`. Every episode but one has a VTT transcript in the RSS feed, so teams get the text in minutes with their Lab 1 Phase 0 pipeline.
 - **Queries:** 5 long, conversational questions in `queries.json` (`query1` … `query5`). They're deliberately messy, the way real users type: personal context, analogies, and words like "Claude" and "pull requests" that no episode is about.
 - **Surprise questions:** 2 more, held back until after the final run deadline, to show overfitting. See [Surprise questions](#surprise-questions).
 - **Teams:** `Team01` … `Team09`. **Team 01 is the instructors.** Its gold standard counts like any other team's, and its run is the **baseline** (the Lab 1 Phase 0 search, unchanged). Teams 02–09 are students.
@@ -51,7 +51,7 @@ Chunk-and-Rank-Challenge/
   queries.json                  the 5 public queries (2 surprise ones are added later)
   corpus/
     episodes.json               the official corpus: one dict per episode, same schema as Lab 1's episodes.json
-    excluded.json               the 8 duplicate copies left out, and what each duplicates
+    excluded.json               the 9 episodes left out (8 duplicates + 1 book promotion), and why
     meta.json                   cutoff date, feed URL, build time, counts
     feed.xml                    the RSS feed exactly as downloaded when the corpus was built
   GoldStandard/Team01..Team09/  gs_query1.json … gs_query5.json (+ optional notes.md); empty folders hold a .gitkeep
@@ -124,7 +124,7 @@ The official corpus, oldest first. It uses **exactly the same schema as the `epi
 
 ### `corpus/excluded.json`
 
-The 8 episodes left out of the corpus because they repeat another episode's content. The corpus keeps the **full, first-published version**. Each entry has `guid`, `title`, `date`, `duplicate_of` (the kept episode's guid), `duplicate_of_title`, `duplicate_of_date`, and `reason`.
+The 9 episodes left out of the corpus. Eight repeat another episode's content, and the corpus keeps the **full, first-published version**. Each entry has `guid`, `title`, `date`, `duplicate_of` (the kept episode's guid), `duplicate_of_title`, `duplicate_of_date`, and `reason`. An episode left out for another reason has `null` in the three `duplicate_of` fields. Validation then quotes its `reason`, and the corpus page shows "Nothing" in place of a replacement. The one such entry is the Dec 1, 2026 **Special Preview: The AI Boom and Backlash to Hyperscale Data Centers**, a 20-minute reading of the audiobook introduction of Paris Marx's book *Hyperscale*. Dr. Fisher left it out on Dec 9, 2026 because it's a book promotion, not a regular episode.
 
 | Left out | Kept | Transcript overlap |
 |---|---|---|
@@ -133,6 +133,7 @@ The 8 episodes left out of the corpus because they repeat another episode's cont
 | We All Suffer from OpenAI's Pursuit of Scale **[Replay]** | the Jun 2025 original | 92% |
 | **Patreon Preview:** Maybe We Should Destroy AI (4 min) | the full episode (Dec 2024) | 81% of the preview |
 | **Patreon Preview:** How Cloud Giants Cement Their Power (6 min) | the full episode (Jan 2025) | 83% of the preview |
+| **Special Preview:** The AI Boom and Backlash to Hyperscale Data Centers (Dec 2026) | nothing (a book promotion) | n/a |
 
 Overlap was measured on the Lab 1 transcripts as the share of the shorter transcript's 6-word shingles that also appear in the other one. A full scan of all pairs found no other pair above 31%. **Why exclude them:** with two copies of one conversation in the corpus, the teams' gold votes would split between the copies, and a run could get credit twice for the same conversation. Other Patreon previews have no full public episode, so they stay in the corpus.
 
@@ -142,7 +143,7 @@ Overlap was measured on the Lab 1 transcripts as the share of the shorter transc
 
 ```json
 {"podcast": "Tech Won't Save Us", "feed_url": "https://rss.buzzsprout.com/1004689.rss",
- "cutoff_date": "2026-12-03", "built_at": "…ISO 8601…", "episodes": 366, "excluded": 8}
+ "cutoff_date": "2026-12-03", "built_at": "…ISO 8601…", "episodes": 365, "excluded": 9}
 ```
 
 ### Gold standard: `GoldStandard/TeamNN/gs_queryK.json`
@@ -206,7 +207,6 @@ Each problem is `(level, path, message)`: `level` is `"error"` or `"warning"`, a
 | … it looks like an episode published after the cutoff | (hint) | Only if cheaply detectable (a Buzzsprout id larger than any in the corpus): `this may be an episode published after the corpus cutoff (see corpus/meta.json).` |
 | `about.json` is an object with a valid `method` and `code` | error | `RunSubmission/Team05/about.json: "method" is missing. Add a one-line summary of your system.` |
 | `about.json` has unknown keys, or `code` isn't in the course org | warning | `…: unknown key "score" (ignored).` |
-| A run folder has run files but no `about.json` | warning | `RunSubmission/Team05: no about.json, so the leaderboard can't show your method.` |
 | Missing `gs_`/`run_` files | none | Not a problem. Teams may submit in pieces. Missing files show as "missing" on the leaderboard. |
 
 Also check, once at startup, that `queries.json` (unique ids that are safe in file names, non-empty text) and `corpus/episodes.json` (unique guids) are sane. If either is missing or broken, fail with a clear message, for example `corpus/episodes.json not found: run python tools/build_corpus.py`.
@@ -351,7 +351,7 @@ python tools/build_corpus.py --cutoff 2026-12-03 [--feed URL_OR_PATH]
 - Parse with `xml.etree.ElementTree` (namespaces: `itunes` = `http://www.itunes.com/dtds/podcast-1.0.dtd`, `podcast` = `https://podcastindex.org/namespace/1.0`). Build each episode dict as in [`corpus/episodes.json`](#corpusepisodesjson).
 - Skip items with a missing or duplicate guid, with a warning. Keep items whose `date <= cutoff` and whose guid is not in `excluded.json`. Warn if any `guid` or `duplicate_of` in `excluded.json` isn't in the feed.
 - Sort oldest first. Write `corpus/episodes.json` and `corpus/meta.json`, then print the counts.
-- **Expected with `--cutoff 2026-12-03`: 374 feed items dated on or before the cutoff → 366 corpus episodes, about 336.5 hours.** The live feed keeps growing, so its total is larger. If the corpus count differs, find out why before committing.
+- **Expected with `--cutoff 2026-12-03`: 374 feed items dated on or before the cutoff → 365 corpus episodes, about 336.2 hours.** The live feed keeps growing, so its total is larger. If the corpus count differs, find out why before committing.
 - **The cutoff is one week before the gold-standard deadline** (the date is on the course calendar). Until then, Dr. Fisher may rebuild with a later cutoff to add new episodes, and tells students to pull and index them. Rebuilds only add episodes. After the cutoff, **the corpus is frozen**: never rebuild it.
 - New episodes can bring new duplicates. Among episodes that weren't in the previous `corpus/episodes.json`, print a warning for any title containing `Replay`, `Redux`, `Rerun`, `Encore` or `Preview` (case-insensitive), so Dr. Fisher can decide whether to add it to `excluded.json`.
 
@@ -389,7 +389,7 @@ It follows the same conventions as Lab 1 Phase 1:
 {
   "generated_at": "2027-01-12T14:03:22",
   "settings": {"primary": "ndcg_cut_10", "leave_one_out": true, "min_judges": 2, "gold_size": 5, "run_size": 10},
-  "corpus": {"episodes": 366, "cutoff_date": "2026-12-03"},
+  "corpus": {"episodes": 365, "cutoff_date": "2026-12-03"},
   "queries": [{"id": "query1", "label": "AI and the environment", "text": "…", "judges": ["Team03", "Team04"], "open": true, "surprise": false}],
   "teams": [
     {"team": "Team05", "team_name": "Night Owls", "method": "…", "code": "https://github.com/…",
@@ -417,7 +417,7 @@ Plain HTML, CSS and JavaScript (no framework, no build step): `index.html`, `gol
   - Per-query cells form a heat map, with the number always shown (never color alone). Cell status is visible: "missing", "invalid" (red outline; hover for the error), "—" for not scored.
   - The Team 01 row has a "Baseline: Lab 1 Phase 0" badge and no rank.
   - Click a row to expand that team's details from `/api/team/<team>`: per query, its ranked 10 with points (and 0-point rows dimmed), the metrics, and the "missed" list. Links open the episode's mp3. `index.html#Team05` opens Team 05's details on load (shareable).
-  - The **Update** button sits at the top, with a status line: `Updated 2:14 PM · 7 runs · 9 gold standards · 5 of 5 questions open · 366 episodes · git: Already up to date.` Once the surprise questions are released, it adds `2 of 2 surprise questions open`.
+  - The **Update** button sits at the top, with a status line: `Updated 2:14 PM · 7 runs · 9 gold standards · 5 of 5 questions open · 365 episodes · git: Already up to date.` Once the surprise questions are released, it adds `2 of 2 surprise questions open`.
   - **Rank movement:** the client keeps the last ranks in `localStorage` and shows ▲2 / ▼1 / NEW after each Update. Rows that moved flash briefly.
   - A collapsible **Problems** panel lists every error and warning, grouped by team.
   - A short "How scoring works" note, linking to the student doc.
@@ -520,7 +520,7 @@ Later lines win, so the team lines override `*`. The slugs above come from the o
 
 Each step ends with something Dr. Fisher can run. **All six steps were done on Dec 9, 2026.** The corpus checks are in step 1's acceptance list; steps 2–4 are covered by `tests/` (71 tests).
 
-1. **Corpus.** `tools/build_corpus.py` → `corpus/episodes.json`, `meta.json`, `feed.xml`. Accept: 366 episodes for the 2026-12-03 cutoff; no excluded guid present; every `duplicate_of` present; guids unique; every `filename` equals the blake2b hash of its guid.
+1. **Corpus.** `tools/build_corpus.py` → `corpus/episodes.json`, `meta.json`, `feed.xml`. Accept: 365 episodes for the 2026-12-03 cutoff; no excluded guid present; every non-null `duplicate_of` present; guids unique; every `filename` equals the blake2b hash of its guid.
 2. **Core + tests.** `chunkrank/` (config, data, checks, gold, scoring) and the tests above. Accept: `pytest` green, including every worked example.
 3. **CLIs.** `validate.py` and `score.py`. Accept: on an empty repo, `validate.py` exits 0 and `score.py` says no queries are open yet; on a fixture tree, the numbers match the tests.
 4. **App.** `app.py` + `public/`. Accept: three pages work offline; Update re-scores after a file changes on disk; details expand; problems show; no `innerHTML` with data.
@@ -573,6 +573,7 @@ Decided with Dr. Fisher on Dec 9, 2026:
 - **Team 01 (the instructors) judges like any team and submits the baseline run.** `MIN_JUDGES` is 2.
 - **Teams' code lives in a `chunk_and_rank_challenge/` folder of their Lab 1 repo**, not a new repo. They reuse Lab 1's s1–s3 and its *Tech Won't Save Us* transcripts, and write their own s4–s6 equivalents, separate from the in-class Phase 0 code.
 - **The cutoff is relative:** one week before the gold-standard deadline, not a fixed date, so the corpus is as fresh as possible. 2026-12-03 is just the date the build script is tested with.
+- **Changed Dec 17, 2026:** the cutoff became Dec 17, 2026, the day the gold-standard work was assigned (the Day 12 assignment in the documents repo), and the corpus was frozen. Each student judges 1 or 2 questions on their own and merges their own gold file, so the ruleset requires 0 approvals. **Students aren't asked for `about.json` or `notes.md`** (Dr. Fisher dropped them as extra work): the code still accepts and parses them if present, but nothing warns when `about.json` is missing, and the leaderboard just shows no method or team name.
 - **Dates live on the course calendar**, not in the docs.
 - **No grade attached to the score.** The leaderboard is for fun. The docs say nothing about how rank or score affects a grade: don't add anything.
 - **Two surprise questions** after the final runs, to show overfitting.

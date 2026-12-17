@@ -31,7 +31,7 @@ def main():
             print(f"FAILED: {path} is not a folder.")
             return 1
         index = checks.CorpusIndex(corpus, excluded)
-        folder = checks.check_folder(path, path.as_posix(), "run", queries, index, want_about=False)
+        folder = checks.check_folder(path, path.as_posix(), "run", queries, index)
         problems = folder.problems
         print(f"{path}: {len(folder.lists)} valid run file(s) of {len(queries)}.")
     else:
@@ -73,8 +73,6 @@ def print_team_summary(team, submissions, queries):
     for label, folder in (("gold standard", submissions.gold[team]), ("run", submissions.runs[team])):
         present = len(folder.lists) + len(folder.invalid)
         print(f"{team} {label}: {present} of {len(queries)} files, {len(folder.lists)} valid.")
-    about = "valid" if submissions.runs[team].about else "missing or invalid"
-    print(f"{team} about.json: {about}.")
 
 
 def print_problems(problems):

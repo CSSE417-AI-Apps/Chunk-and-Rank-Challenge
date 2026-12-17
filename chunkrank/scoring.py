@@ -224,7 +224,7 @@ def experiment_view(results, team, paths):
         if not path.is_dir():
             problems.append(checks.Problem("error", str(path), "folder not found."))
             continue
-        folder = checks.check_folder(path, path.as_posix(), "run", results.queries, index, want_about=False)
+        folder = checks.check_folder(path, path.as_posix(), "run", results.queries, index)
         problems += folder.problems
         cells, mean, mean_surprise = score_folder(results.submissions, results.queries, team, folder)
         rows.append({"name": path.name, "path": str(path), "cells": cells, "mean": mean,
